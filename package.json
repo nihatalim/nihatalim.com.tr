@@ -1,0 +1,12 @@
+{
+  "name": "nihatalim.com.tr",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node site/build.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
