@@ -18,7 +18,7 @@ const sayfa = ({ baslik, aciklama, yol, govde }) => `<!doctype html>
 <meta property="og:title" content="${h(baslik)}">
 <meta property="og:description" content="${h(aciklama)}">
 <meta property="og:type" content="website">
-${yol === null ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="https://nihatalim.com.tr/${yol}">`}
+${yol === null ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="https://nihatalim.com.tr/${yol && `${yol}/`}">`}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,7 +45,7 @@ const gorsel = (g, tembel = true) => {
 };
 const renk = (p) => `style="--r:${p.renk};--y:${p.yazi}"`;
 const rozet = '<span class="rozet">Incubating</span>';
-const kart = (p) => `<a class="kart ${p.kart.tur}k${p.genis ? ' genis' : ''}" href="/${p.slug}" ${renk(p)}><div class="yazi">${rozet}<h3>${p.ad}</h3><p>${p.ozet}</p><span class="git">View project</span></div>${gorsel(p.kart)}</a>`;
+const kart = (p) => `<a class="kart ${p.kart.tur}k${p.genis ? ' genis' : ''}" href="/${p.slug}/" ${renk(p)}><div class="yazi">${rozet}<h3>${p.ad}</h3><p>${p.ozet}</p><span class="git">View project</span></div>${gorsel(p.kart)}</a>`;
 
 const isler = [
   { yer: 'Letgo', unvan: 'Senior Software Engineer', tarih: 'June 2025 – present', ozet: 'I develop and manage end-to-end order flows: basket, payment, order and earn.' },
@@ -78,9 +78,9 @@ projeler.forEach((p, i) => {
 ${p.bolumler.map(bolum).join('\n')}
 ${p.galeri ? `<section class="galeri ${p.galeri.tur}" ${renk(p)}>${p.galeri.gorsel.map((x) => `<figure>${resim(x, true)}<figcaption>${x[1]}</figcaption></figure>`).join('')}</section>` : ''}
 ${p.not ? `<p class="bant not">${p.not}</p>` : ''}
-<a class="sonraki" href="/${s.slug}" ${renk(s)}><span>Next project</span><b>${s.ad}</b></a>`,
+<a class="sonraki" href="/${s.slug}/" ${renk(s)}><span>Next project</span><b>${s.ad}</b></a>`,
   }));
 });
 
 yaz('404.html', sayfa({ baslik: 'Page not found | Nihat Alim', aciklama: 'This page does not exist.', yol: null, govde: '<section class="bant bos"><h1>Page not found</h1><p class="buyuk">It may have moved, or it may never have existed.</p><p><a class="dugme" href="/">Back to the home page</a></p></section>' }));
-yaz('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', ...projeler.map((p) => p.slug)].map((y) => `<url><loc>https://nihatalim.com.tr/${y}</loc></url>`).join('')}</urlset>\n`);
+yaz('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', ...projeler.map((p) => `${p.slug}/`)].map((y) => `<url><loc>https://nihatalim.com.tr/${y}</loc></url>`).join('')}</urlset>\n`);

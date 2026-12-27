@@ -9,3 +9,5 @@ Personal site. Static HTML with no dependencies, served by nginx.
 After changing content, regenerate the HTML and commit it too:
 
     node site/build.mjs
+
+To publish on shared hosting, upload the contents of `public/` (including `.htaccess`) to `public_html`.
