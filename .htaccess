@@ -1,0 +1,13 @@
+# Hostinger deploys the whole repository; serve only public/ at the site root.
+Options -Indexes
+DirectorySlash Off
+RewriteEngine On
+
+# /rebox -> /rebox/
+RewriteCond %{REQUEST_URI} !^/public(/|$)
+RewriteCond %{DOCUMENT_ROOT}/public/$1 -d
+RewriteRule ^(.*[^/])$ /$1/ [R=301,L]
+
+# Everything else comes from public/, so source files stay unreachable.
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteRule ^(.*)$ /public/$1 [L]
