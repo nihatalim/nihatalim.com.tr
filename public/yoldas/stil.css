@@ -1,0 +1,44 @@
+:root {
+  color-scheme: light dark;
+  --zemin: #ffffff;
+  --yazi: #1b2030;
+  --soluk: #566072;
+  --cizgi: #d5dae3;
+  --vurgu: #00687a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --zemin: #0c0e14;
+    --yazi: #f0f2f6;
+    --soluk: #a3adba;
+    --cizgi: #2c354a;
+    --vurgu: #00e5ff;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  max-width: 52rem;
+  padding: 1.25rem;
+  background: var(--zemin);
+  color: var(--yazi);
+  font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow-wrap: break-word;
+}
+a { color: var(--vurgu); }
+h1 { margin: 1rem 0 .5rem; font-size: 1.8rem; line-height: 1.25; }
+h2 { margin: 2.25rem 0 .5rem; font-size: 1.25rem; line-height: 1.3; }
+h3 { margin: 1.25rem 0 .25rem; font-size: 1rem; }
+li { margin: .35rem 0; }
+address { font-style: normal; }
+.ust { display: flex; justify-content: space-between; align-items: center; margin: 0; }
+.dil { padding: .5rem 0 .5rem 1rem; }
+.ozet { margin: 0; }
+.tarih { margin: .25rem 0 0; color: var(--soluk); font-size: .875rem; }
+.tablo { overflow-x: auto; }
+table { width: 100%; min-width: 40rem; border-collapse: collapse; font-size: .9rem; line-height: 1.45; }
+th, td { padding: .6rem .75rem .6rem 0; border-bottom: 1px solid var(--cizgi); text-align: left; vertical-align: top; }
+footer { margin-top: 3rem; padding: 1rem 0 2rem; border-top: 1px solid var(--cizgi); }
+nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+nav a { padding: .35rem 0; }
+nav a[aria-current] { color: var(--yazi); text-decoration: none; font-weight: 600; }
